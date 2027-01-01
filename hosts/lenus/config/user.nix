@@ -26,5 +26,5 @@
     google-chrome
     # keep-sorted end
   ];
-  services.logind.extraConfig = "RuntimeDirectorySize=50%";
+  services.logind.extraConfig = "RuntimeDirectorySize=25%";
 }

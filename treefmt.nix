@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+_:
 {
   # keep-sorted start block=yes newline_separated=yes prefix_order=projectRootFile,
   projectRootFile = "flake.nix";

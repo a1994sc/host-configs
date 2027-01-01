@@ -1,5 +1,4 @@
 {
-  pkgs,
   config,
   ...
 }:
@@ -18,8 +17,7 @@
     wireless.userControlled.enable = true;
     nameservers = [
       "100.100.100.100"
-      "10.3.10.5"
-      "10.3.10.6"
+      "1.1.1.1"
       "9.9.9.9"
     ];
   };
@@ -53,7 +51,7 @@
       ];
     };
     tailscale = {
-      enable = false;
+      enable = true;
       port = 0;
       useRoutingFeatures = "client";
       # package = pkgs.unstable.tailscale;

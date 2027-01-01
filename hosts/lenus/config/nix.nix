@@ -17,11 +17,7 @@
     "flakes"
   ];
   nix.settings.max-jobs = "auto";
-  nix.settings.trusted-public-keys = [
-    "a1994sc.cachix.org-1:xZdr1tcv+XGctmkGsYw3nXjO1LOpluCv4RDWTqJRczI="
-    "danu-01.barb-neon.ts.net:wjXASA3VF+ryB3brRo8vPMuYwVGrjsIa+a3pe8zV86o="
-    "danu-02.barb-neon.ts.net:SqCBNF/wWsRQU5QGLhoV58KEcEZKRW39LQxxXYWLH/0="
-  ];
+  nix.settings.trusted-public-keys = [];
   nix.settings.trusted-users = [
     "root"
     "@wheel"
