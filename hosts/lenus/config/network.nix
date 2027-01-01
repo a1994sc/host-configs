@@ -1,5 +1,7 @@
 {
   config,
+  inputs,
+  system,
   ...
 }:
 {
@@ -27,6 +29,7 @@
     comin = {
       hostname = config.networking.hostName;
       enable = true;
+      package = inputs.comin.packages.${system}.comin; # not in nixpkgs 26.05
       remotes = [
         {
           name = "origin";

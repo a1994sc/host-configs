@@ -11,9 +11,9 @@
     devenv
     docker-compose
     duf
+    file-roller
     git
     inputs.disko.packages.${system}.default
-    inputs.nix-alien.packages.${system}.nix-alien
     pass
     pcmciaUtils
     pcsc-tools

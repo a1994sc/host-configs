@@ -1,5 +1,4 @@
 {
-  system,
   outputs,
   ...
 }:
@@ -17,7 +16,7 @@
     "flakes"
   ];
   nix.settings.max-jobs = "auto";
-  nix.settings.trusted-public-keys = [];
+  nix.settings.trusted-public-keys = [ ];
   nix.settings.trusted-users = [
     "root"
     "@wheel"
@@ -30,14 +29,5 @@
   '';
   nixpkgs.overlays = [
     outputs.overlays.packages
-    (
-      _final: _prev:
-      builtins.listToAttrs (
-        builtins.map (name: {
-          inherit name;
-          value = outputs.packages.${system}.${name};
-        }) (builtins.attrNames outputs.packages.${system})
-      )
-    )
   ];
 }

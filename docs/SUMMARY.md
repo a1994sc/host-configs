@@ -5,3 +5,4 @@
   - [Flake](nix-flake.md)
   - [Minimal](nix-minimal.md)
 - [Talos](talos.md)
+- [Framework 13 BIOS](framework-bios.md)

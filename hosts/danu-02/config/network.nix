@@ -1,4 +1,9 @@
-{ config, ... }:
+{
+  config,
+  inputs,
+  system,
+  ...
+}:
 {
   # one NIC carries both L2s; answer ARP only for the address on that link
   boot.kernel.sysctl = {
@@ -58,6 +63,7 @@
   };
 
   services.comin = {
+    package = inputs.comin.packages.${system}.comin; # not in nixpkgs 26.05
     enable = true;
     hostname = config.networking.hostName;
     remotes = [
