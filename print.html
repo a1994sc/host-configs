@@ -38,10 +38,10 @@
             const path_to_root = "";
             const default_light_theme = "coal";
             const default_dark_theme = "coal";
-            window.path_to_searchindex_js = "searchindex-9e239711.js";
+            window.path_to_searchindex_js = "searchindex-a7c71297.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-302eb9fd.js"></script>
+        <script src="toc-777670b7.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -286,6 +286,51 @@ it. Build first, then ask.</p>
 <h1 id="talos"><a class="header" href="#talos">Talos</a></h1>
 <p><img src="d2/talos-ztp.svg" alt="Talos" /></p>
 
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="framework-13-bios"><a class="header" href="#framework-13-bios">Framework 13 BIOS</a></h1>
+<p>The <code>lenus</code> host is a Framework Laptop 13 (AMD Ryzen 7040 series: Ryzen 7 7840U, Radeon 780M).
+Most of the tuning lives in Nix (<code>hosts/lenus/config/framework.nix</code> and the <code>framework-13-7040-amd</code> module from <code>nixos-hardware</code>), but a few settings only exist in the BIOS and have to be set by hand.</p>
+<p>Press <code>F2</code> while the Framework logo is showing to enter the BIOS setup.</p>
+<h2 id="settings"><a class="header" href="#settings">Settings</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>Value</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr><td>iGPU Memory Configuration</td><td><code>UMA_Game_Optimized</code></td><td>Gives the GPU 4 GB of dedicated VRAM instead of 512 MB</td></tr>
+<tr><td>Enforce Secure Boot</td><td>Disabled</td><td><code>lenus</code> boots with an unsigned <code>systemd-boot</code></td></tr>
+<tr><td>Battery Charge Limit</td><td>Optional, e.g. 80%</td><td>Less battery wear when the laptop lives on a dock</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="igpu-memory"><a class="header" href="#igpu-memory">iGPU memory</a></h3>
+<p>The 780M has no memory of its own; the BIOS carves its VRAM out of system RAM at boot.
+On <code>Auto</code> it only reserves 512 MB, and games that check for VRAM will lower their settings or refuse to start.
+<code>UMA_Game_Optimized</code> reserves 4 GB. That RAM is gone for the rest of the system, which is fine on a machine with 32 GB or more.</p>
+<p>Nothing in NixOS can change this, it is the one piece of “GPU at full power” that is not in the flake.</p>
+<p>To check what the GPU got after a reboot:</p>
+<pre><code class="language-bash"># 536870912 = 512 MB (Auto), 4294967296 = 4 GB (UMA_Game_Optimized)
+cat /sys/class/drm/card*/device/mem_info_vram_total
+</code></pre>
+<h3 id="secure-boot"><a class="header" href="#secure-boot">Secure Boot</a></h3>
+<p>NixOS does not sign <code>systemd-boot</code> or its kernels, so with Secure Boot enforced the laptop will refuse to boot the install.
+Turning it back on would need something like <a href="https://github.com/nix-community/lanzaboote">lanzaboote</a>, which this repo does not use.</p>
+<h3 id="battery-charge-limit"><a class="header" href="#battery-charge-limit">Battery charge limit</a></h3>
+<p>The limit is stored in the embedded controller, so it survives reinstalls.</p>
+<h2 id="what-the-bios-does-not-cover"><a class="header" href="#what-the-bios-does-not-cover">What the BIOS does not cover</a></h2>
+<p>The power limits of the CPU and GPU follow the platform profile, which is set from the OS, not the BIOS:</p>
+<ul>
+<li>the Plasma power slider, or <code>powerprofilesctl set performance</code></li>
+<li><code>gamemoderun %command%</code> as a Steam launch option, which switches to <code>performance</code> while the game runs</li>
+<li>LACT, for the GPU performance level</li>
+</ul>
+<h2 id="updating-the-bios"><a class="header" href="#updating-the-bios">Updating the BIOS</a></h2>
+<p><code>fwupd</code> is enabled on <code>lenus</code>, so updates come through LVFS:</p>
+<pre><code class="language-bash">fwupdmgr refresh
+fwupdmgr update
+</code></pre>
+<p>Check the BIOS settings again after an update, since an update can reset them to defaults.</p>
 
                     </main>
 
